@@ -1,0 +1,26 @@
+services:
+  php:
+    volumes:
+      - ../../shared/uploads:/var/www/public/uploads
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  queue:
+    volumes:
+      - ../../shared/uploads:/var/www/public/uploads
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    deploy:
+      replicas: 1
+
+  cron:
+    volumes:
+      - ../../shared/uploads:/var/www/public/uploads
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    deploy:
+      replicas: 1
+
+  nginx:
+    volumes:
+      - ../../shared/uploads:/var/www/public/uploads:ro

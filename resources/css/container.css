@@ -1,0 +1,6 @@
+.container-fluid {
+    @apply mx-auto w-full;
+    max-width: 1560px;
+    padding-left: clamp(1rem, -0.281rem + 5.25vw, 5rem);
+    padding-right: clamp(1rem, -0.281rem + 5.25vw, 5rem);
+}

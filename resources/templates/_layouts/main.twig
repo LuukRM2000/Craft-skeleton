@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="nl" class="no-js">
+<head>
+    {% block head %}
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, user-scalable=no maximum-scale=1, minimum-scale=1"/>
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="MobileOptimized" content="width"/>
+        <meta name="HandheldFriendly" content="true"/>
+
+        <style>
+            .no-js {
+                display: none;
+            }
+        </style>
+
+        {{ craft.vite.script('/resources/js/app.js', false) }}
+    {% endblock %}
+</head>
+<body>
+
+<div id="app">
+    <main id="main" class="page">
+        {% block body %}{% endblock %}
+    </main>
+</div>
+
+{% if entry is defined and currentUser %}
+    {% include 'elements/admin-edit.twig' %}
+{% endif %}
+
+{% if not craft.vite.devServerRunning %}
+    <script type="module" src="{{ craft.vite.entry('resources/js/app.js') }}"></script>
+{% endif %}
+</body>
+</html>

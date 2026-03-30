@@ -1,0 +1,9 @@
+/.env
+/.idea
+/vendor
+/node_modules
+/public/dist
+.DS_Store
+/config/project
+/config/license.key
+/public/uploads

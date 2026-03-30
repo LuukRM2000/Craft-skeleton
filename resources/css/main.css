@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+@import './container.css';
+
+@plugin "tailwind-clamp" {
+    minsize: 24.375rem; /* 390px */
+    maxsize: 97.5rem; /* 1560px */
+}
+
+@theme {
+    --color-hot-pink: #ff69b4;
+    --default-font-family:
+        'Tajawal', 'Segoe UI', 'Helvetica Neue', 'Arial', sans-serif;
+}
