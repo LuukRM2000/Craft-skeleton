@@ -1,0 +1,14 @@
+{% if blocks is defined and blocks %}
+    {% for block in blocks %}
+        {% set template = 'patterns/matrix/' ~ block.type.handle %}
+
+        {% if craft.app.view.doesTemplateExist(template) %}
+            {% include template with { block: block } only %}
+        {% else %}
+            {% include 'patterns/matrix/_fallback.twig' with {
+                block: block,
+                content: block.text ?? block.ckeBuilder ?? null,
+            } only %}
+        {% endif %}
+    {% endfor %}
+{% endif %}

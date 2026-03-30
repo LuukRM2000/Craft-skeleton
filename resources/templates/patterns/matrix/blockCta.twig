@@ -1,0 +1,37 @@
+{% extends 'patterns/matrix/_section.twig' %}
+{% set imageField = block.image ?? null %}
+{% set image = imageField ? (imageField.one is defined ? imageField.one() : imageField) : null %}
+{% set classWrapper = 'section py-12 md:py-16' %}
+{% set classContent = 'mx-auto max-w-6xl' %}
+
+{% block content %}
+    <div class="grid gap-8 rounded-3xl border border-gray-200 bg-gray-50 p-8 md:grid-cols-[1.2fr_0.8fr] md:p-12">
+        <div class="space-y-5">
+            {% if block.headline %}
+                <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">{{ block.headline|nl2br }}</h2>
+            {% endif %}
+
+            {% if block.text %}
+                <div class="prose prose-lg max-w-none">
+                    {{ block.text }}
+                </div>
+            {% endif %}
+
+            {% if block.button is defined and block.button and block.button.url %}
+                <a
+                    href="{{ block.button.url }}"
+                    {% if block.button.target %}target="_blank" rel="noopener noreferrer"{% endif %}
+                    class="inline-flex items-center rounded-full bg-black px-6 py-3 text-white"
+                >
+                    {{ block.button.label ?? block.button.title ?? 'Learn more' }}
+                </a>
+            {% endif %}
+        </div>
+
+        {% if image %}
+            <figure class="overflow-hidden rounded-2xl">
+                <img src="{{ image.url }}" alt="{{ image.alt ?? image.title ?? '' }}" class="h-full w-full object-cover">
+            </figure>
+        {% endif %}
+    </div>
+{% endblock %}

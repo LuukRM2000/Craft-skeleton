@@ -1,0 +1,68 @@
+{% extends '_layouts/main.twig' %}
+
+{% block body %}
+    {% set entries = craft.entries()
+        .section('blog')
+        .orderBy('postDate desc')
+        .with(['image'])
+        .all() %}
+
+    <section class="section py-16 md:py-24">
+        <div class="container-fluid">
+            <div class="mx-auto max-w-6xl">
+                <header class="mb-12 max-w-3xl">
+                    <p class="mb-3 text-sm uppercase tracking-[0.2em] text-gray-500">Blog</p>
+                    <h1 class="text-4xl font-semibold tracking-tight md:text-6xl">Latest articles</h1>
+                </header>
+
+                {% if entries %}
+                    <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+                        {% for entry in entries %}
+                            {% set headline = entry.headline ?? entry.title %}
+                            {% set teaser = entry.teaser ?? null %}
+                            {% set image = entry.image is defined and entry.image ? entry.image.one() : null %}
+
+                            <article class="flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                                {% if image %}
+                                    <a href="{{ entry.url }}" class="block">
+                                        <img
+                                            src="{{ image.url }}"
+                                            alt="{{ image.alt ?? image.title ?? '' }}"
+                                            class="aspect-[16/10] h-auto w-full object-cover"
+                                        >
+                                    </a>
+                                {% endif %}
+
+                                <div class="flex flex-1 flex-col gap-5 p-6">
+                                    <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600">
+                                        {% if entry.postDate %}
+                                            <time datetime="{{ entry.postDate|date('c') }}">{{ entry.postDate|date('d.m.Y') }}</time>
+                                        {% endif %}
+                                    </div>
+
+                                    <h2 class="text-2xl font-semibold leading-tight">
+                                        <a href="{{ entry.url }}">{{ headline|nl2br }}</a>
+                                    </h2>
+
+                                    {% if teaser %}
+                                        <div class="prose max-w-none text-sm">
+                                            {{ teaser }}
+                                        </div>
+                                    {% endif %}
+
+                                    <div class="mt-auto pt-2">
+                                        <a href="{{ entry.url }}" class="inline-flex items-center font-medium underline underline-offset-4">
+                                            Read article
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-gray-600">No blog entries found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

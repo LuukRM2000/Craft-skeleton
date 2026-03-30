@@ -1,0 +1,53 @@
+{% extends 'patterns/matrix/_section.twig' %}
+{% set cardsField = block.matrixCards ?? [] %}
+{% set cards = cardsField ? (cardsField.all is defined ? cardsField.all() : cardsField) : [] %}
+{% set twoCols = block.grid2cols ?? false %}
+{% set classWrapper = 'section py-12 md:py-16' %}
+{% set classContent = 'mx-auto max-w-5xl' %}
+
+{% block content %}
+    {% if block.headline %}
+        <h2 class="mb-6 text-3xl font-semibold tracking-tight md:text-4xl">{{ block.headline|nl2br }}</h2>
+    {% endif %}
+
+    {% if cards %}
+        <div class="grid gap-6 {{ twoCols ? 'md:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3' }}">
+            {% for item in cards %}
+                {% set imageField = item.image ?? null %}
+                {% set image = imageField ? (imageField.one is defined ? imageField.one() : imageField) : null %}
+                {% set button = item.button ?? null %}
+                <article class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                    {% if image %}
+                        <img
+                            src="{{ image.url }}"
+                            alt="{{ image.alt ?? image.title ?? '' }}"
+                            class="aspect-[16/10] h-auto w-full object-cover"
+                        >
+                    {% endif %}
+
+                    <div class="space-y-4 p-6">
+                        <h3 class="text-xl font-semibold leading-tight">
+                            {{ item.headline ?? item.title }}
+                        </h3>
+
+                        {% if item.teaser is defined and item.teaser %}
+                            <div class="prose max-w-none text-sm">
+                                {{ item.teaser }}
+                            </div>
+                        {% endif %}
+
+                        {% if button and button.url %}
+                            <a
+                                href="{{ button.url }}"
+                                {% if button.target %}target="_blank" rel="noopener noreferrer"{% endif %}
+                                class="inline-flex items-center font-medium underline underline-offset-4"
+                            >
+                                {{ button.label ?? button.title ?? 'Read more' }}
+                            </a>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

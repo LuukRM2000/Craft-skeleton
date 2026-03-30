@@ -1,0 +1,36 @@
+{% extends '_layouts/main.twig' %}
+
+{% block body %}
+    {% cache using key 'page-entry__' ~ (entry.id ?? craft.app.request.pathInfo) %}
+        {% set headline = entry.headline ?? entry.title ?? null %}
+        {% set intro = entry.ckeBuilder ?? entry.text ?? null %}
+        {% set matrix = entry.matrixBuilder ?? null %}
+        {% set blocks = matrix ? matrix.eagerly().all() : [] %}
+
+        <article class="section py-16 md:py-24">
+            <div class="container-fluid">
+                <div class="mx-auto max-w-4xl">
+                    {% if headline %}
+                        <header class="mb-10">
+                            <h1 class="text-4xl font-semibold tracking-tight md:text-6xl">
+                                {{ headline|nl2br }}
+                            </h1>
+                        </header>
+                    {% endif %}
+
+                    {% if intro %}
+                        <section class="prose prose-lg mb-12 max-w-none">
+                            {{ intro }}
+                        </section>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+
+        {% if blocks %}
+            {% include 'patterns/matrix/_render.twig' with {
+                blocks: blocks,
+            } only %}
+        {% endif %}
+    {% endcache %}
+{% endblock %}

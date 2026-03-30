@@ -1,0 +1,49 @@
+{% extends 'patterns/matrix/_section.twig' %}
+{% set entries = block.entries ?? craft.entries().section('blog').orderBy('postDate desc').limit(3).with(['image']).all() %}
+{% set classWrapper = 'section py-12 md:py-16' %}
+{% set classContent = 'mx-auto max-w-6xl' %}
+
+{% block content %}
+    {% if block.headline %}
+        <h2 class="mb-6 text-3xl font-semibold tracking-tight md:text-4xl">{{ block.headline|nl2br }}</h2>
+    {% endif %}
+
+    {% if entries %}
+        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {% for entry in entries %}
+                {% set imageField = entry.image ?? null %}
+                {% set image = imageField ? (imageField.one is defined ? imageField.one() : imageField) : null %}
+                <article class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                    {% if image %}
+                        <img
+                            src="{{ image.url }}"
+                            alt="{{ image.alt ?? image.title ?? '' }}"
+                            class="aspect-[16/10] h-auto w-full object-cover"
+                        >
+                    {% endif %}
+
+                    <div class="space-y-4 p-6">
+                        <p class="text-sm text-gray-600">{{ entry.postDate|date('d.m.Y') }}</p>
+                        <h3 class="text-xl font-semibold leading-tight">
+                            <a href="{{ entry.url }}">{{ entry.headline ?? entry.title }}</a>
+                        </h3>
+
+                        {% if entry.teaser is defined and entry.teaser %}
+                            <div class="prose max-w-none text-sm">
+                                {{ entry.teaser }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+
+        <div class="mt-8">
+            <a href="{{ url('blog') }}" class="inline-flex items-center font-medium underline underline-offset-4">
+                View all articles
+            </a>
+        </div>
+    {% else %}
+        <p class="text-gray-600">No blog entries found.</p>
+    {% endif %}
+{% endblock %}

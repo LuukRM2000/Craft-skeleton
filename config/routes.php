@@ -9,4 +9,7 @@
  * https://craftcms.com/docs/4.x/routing.html
  */
 
-return [];
+return [
+    'blog' => ['template' => 'pages/blog/overview'],
+    'matrix-test' => ['template' => 'pages/matrix-test'],
+];

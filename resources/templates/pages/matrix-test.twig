@@ -1,0 +1,230 @@
+{% extends '_layouts/main.twig' %}
+
+{% set demoPosts = [
+    {
+        title: 'Shipping a cleaner Craft starter',
+        headline: 'Shipping a cleaner Craft starter',
+        postDate: date('2026-03-31'),
+        teaser: '<p>This entry previews the blog overview block with simplified content fields.</p>',
+        url: url('blog/shipping-a-cleaner-craft-starter'),
+        image: {
+            url: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80',
+            alt: 'Laptop on desk'
+        }
+    },
+    {
+        title: 'Designing matrix blocks',
+        headline: 'Designing matrix blocks',
+        postDate: date('2026-03-30'),
+        teaser: '<p>Use starter-kit style inheritance so blocks stay small and predictable.</p>',
+        url: url('blog/designing-matrix-blocks'),
+        image: {
+            url: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
+            alt: 'Code editor'
+        }
+    },
+    {
+        title: 'Project config done right',
+        headline: 'Project config done right',
+        postDate: date('2026-03-29'),
+        teaser: '<p>Keep the field model minimal, explicit, and consistent with the templates.</p>',
+        url: url('blog/project-config-done-right'),
+        image: {
+            url: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80',
+            alt: 'Planning notes'
+        }
+    }
+] %}
+
+{% block body %}
+    <section class="section py-16 md:py-24">
+        <div class="container-fluid">
+            <div class="mx-auto max-w-4xl">
+                <p class="mb-3 text-sm uppercase tracking-[0.2em] text-gray-500">Matrix Test</p>
+                <h1 class="text-4xl font-semibold tracking-tight md:text-6xl">All matrix blocks on one page</h1>
+                <p class="mt-6 text-lg text-gray-700">
+                    This route renders every current matrix block with mock data so you can validate structure and styling
+                    before filling actual entries in Craft CMS.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    {% include 'patterns/matrix/blockText.twig' with {
+        block: {
+            headline: 'Text block',
+            text: '<p>This is the default rich text block with a headline and body copy.</p><p>Use it for intros, editorial sections, and general content.</p>'
+        }
+    } only %}
+
+    {% include 'patterns/matrix/blockButtons.twig' with {
+        block: {
+            headline: 'Buttons block',
+            matrixButtons: [
+                { title: 'Primary CTA', button: { label: 'Contact us', url: '#', target: false } },
+                { title: 'Secondary CTA', button: { label: 'View pricing', url: '#', target: false } }
+            ]
+        }
+    } only %}
+
+    {% include 'patterns/matrix/blockCards.twig' with {
+        block: {
+            headline: 'Cards block',
+            grid2cols: false,
+            matrixCards: [
+                {
+                    title: 'Fast setup',
+                    headline: 'Fast setup',
+                    teaser: '<p>Spin up common page sections without rebuilding the same scaffolding every project.</p>',
+                    image: {
+                        url: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80',
+                        alt: 'Workspace'
+                    },
+                    button: { label: 'Read more', url: '#', target: false }
+                },
+                {
+                    title: 'Predictable structure',
+                    headline: 'Predictable structure',
+                    teaser: '<p>All blocks follow the same wrapper pattern, which keeps templates easier to extend.</p>',
+                    image: {
+                        url: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80',
+                        alt: 'Notebook'
+                    },
+                    button: { label: 'Explore', url: '#', target: false }
+                },
+                {
+                    title: 'Craft-native',
+                    headline: 'Craft-native',
+                    teaser: '<p>Project config, entry types, fields, and templates stay aligned.</p>',
+                    image: {
+                        url: 'https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?auto=format&fit=crop&w=1200&q=80',
+                        alt: 'Desktop setup'
+                    },
+                    button: { label: 'Inspect', url: '#', target: false }
+                }
+            ]
+        }
+    } only %}
+
+    {% include 'patterns/matrix/blockCta.twig' with {
+        block: {
+            headline: 'CTA block',
+            text: '<p>Use this block to call attention to a primary action with supporting copy and an optional image.</p>',
+            button: { label: 'Start a project', url: '#', target: false },
+            image: {
+                url: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
+                alt: 'Team around laptop'
+            }
+        }
+    } only %}
+
+    {% include 'patterns/matrix/blockFeatures.twig' with {
+        block: {
+            headline: 'Features block',
+            matrixFeatures: [
+                { emoji: '01', headline: 'Flexible', text: 'Use for highlights, services, or key product capabilities.' },
+                { emoji: '02', headline: 'Reusable', text: 'Nested feature entries keep the block content manageable.' },
+                { emoji: '03', headline: 'Scalable', text: 'Add more features without changing the page template.' },
+                { emoji: '04', headline: 'Readable', text: 'A clear structure makes the front-end easier to maintain.' }
+            ]
+        }
+    } only %}
+
+    {% include 'patterns/matrix/blockAccordions.twig' with {
+        block: {
+            headline: 'Accordions block',
+            matrixAccordion: [
+                { headline: 'What is this page for?', text: '<p>It is a visual smoke test for all matrix blocks.</p>' },
+                { headline: 'Does it use CMS content?', text: '<p>No. It uses mock data so you can validate the templates without seeded entries.</p>' }
+            ]
+        }
+    } only %}
+
+    {% include 'patterns/matrix/blockGallery.twig' with {
+        block: {
+            headline: 'Gallery block',
+            images: [
+                { url: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80', alt: 'Office interior' },
+                { url: 'https://images.unsplash.com/photo-1497366412874-3415097a27e7?auto=format&fit=crop&w=1200&q=80', alt: 'Desk detail' },
+                { url: 'https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1200&q=80', alt: 'Working session' }
+            ]
+        }
+    } only %}
+
+    {% include 'patterns/matrix/blockMedia.twig' with {
+        block: {
+            headline: 'Media block',
+            assetMedia: {
+                kind: 'image',
+                url: 'https://images.unsplash.com/photo-1516321165247-4aa89a48be28?auto=format&fit=crop&w=1600&q=80',
+                alt: 'Presentation screen',
+                title: 'Presentation screen'
+            }
+        }
+    } only %}
+
+    {% include 'patterns/matrix/blockSlider.twig' with {
+        block: {
+            headline: 'Slider block',
+            matrixCards: [
+                {
+                    title: 'Slide one',
+                    headline: 'Slide one',
+                    teaser: '<p>The slider template currently renders as a multi-card grid in the test harness.</p>',
+                    image: {
+                        url: 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1200&q=80',
+                        alt: 'Design board'
+                    },
+                    button: { label: 'Open', url: '#', target: false }
+                },
+                {
+                    title: 'Slide two',
+                    headline: 'Slide two',
+                    teaser: '<p>Swap in your JS carousel behavior later if needed.</p>',
+                    image: {
+                        url: 'https://images.unsplash.com/photo-1516321310764-8d4b7de11d0f?auto=format&fit=crop&w=1200&q=80',
+                        alt: 'Whiteboard'
+                    },
+                    button: { label: 'Open', url: '#', target: false }
+                },
+                {
+                    title: 'Slide three',
+                    headline: 'Slide three',
+                    teaser: '<p>More cards force horizontal movement so the native slider actually slides.</p>',
+                    image: {
+                        url: 'https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?auto=format&fit=crop&w=1200&q=80',
+                        alt: 'Laptop and coffee'
+                    },
+                    button: { label: 'Open', url: '#', target: false }
+                },
+                {
+                    title: 'Slide four',
+                    headline: 'Slide four',
+                    teaser: '<p>The track uses scroll snap, so each card lands cleanly after a swipe or button press.</p>',
+                    image: {
+                        url: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80',
+                        alt: 'Team collaboration'
+                    },
+                    button: { label: 'Open', url: '#', target: false }
+                },
+                {
+                    title: 'Slide five',
+                    headline: 'Slide five',
+                    teaser: '<p>This final card confirms the controls can move through multiple slide positions.</p>',
+                    image: {
+                        url: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80',
+                        alt: 'Developers at work'
+                    },
+                    button: { label: 'Open', url: '#', target: false }
+                }
+            ]
+        }
+    } only %}
+
+    {% include 'patterns/matrix/blockBlog.twig' with {
+        block: {
+            headline: 'Blog block',
+            entries: demoPosts
+        }
+    } only %}
+{% endblock %}

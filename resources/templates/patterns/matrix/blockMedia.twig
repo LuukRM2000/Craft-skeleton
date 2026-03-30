@@ -1,0 +1,27 @@
+{% extends 'patterns/matrix/_section.twig' %}
+{% set assetField = block.assetMedia ?? null %}
+{% set asset = assetField ? (assetField.one is defined ? assetField.one() : assetField) : null %}
+{% set classWrapper = 'section py-12 md:py-16' %}
+{% set classContent = 'mx-auto max-w-6xl' %}
+
+{% block content %}
+    {% if block.headline %}
+        <h2 class="mb-6 text-3xl font-semibold tracking-tight md:text-4xl">{{ block.headline|nl2br }}</h2>
+    {% endif %}
+
+    {% if asset %}
+        {% if asset.kind == 'image' %}
+            <figure class="overflow-hidden rounded-2xl border border-gray-200">
+                <img src="{{ asset.url }}" alt="{{ asset.alt ?? asset.title ?? '' }}" class="h-auto w-full">
+            </figure>
+        {% elseif asset.kind == 'video' %}
+            <video controls playsinline class="w-full rounded-2xl border border-gray-200">
+                <source src="{{ asset.url }}" type="video/{{ asset.extension }}">
+            </video>
+        {% elseif asset.kind == 'audio' %}
+            <audio controls class="w-full">
+                <source src="{{ asset.url }}" type="audio/{{ asset.extension }}">
+            </audio>
+        {% endif %}
+    {% endif %}
+{% endblock %}
